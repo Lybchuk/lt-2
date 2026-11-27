@@ -129,30 +129,26 @@
   <!-- ПОВНА ЗАЯВКА -->
   <form class="zayavka">
     <p><b>Повна заявка адміністратору</b></p>
-    <input type="hidden" name="_subject" value="Заявка на тур: Рим, Флоренція, Венеція">
-    <input type="hidden" name="Тур" value="Рим, Флоренція, Венеція">
-    <input type="text" name="_gotcha" class="hidden-pole" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="tour_name" value="Рим, Флоренція, Венеція">
     <p>
-      <label class="hotel-vybir"><input type="radio" name="Готель" value="Готель поза центром 3*" checked> <b>Готель поза центром</b> 3* — входить у ціну</label>
-      <label class="hotel-vybir"><input type="radio" name="Готель" value="Готель у центрі Рима 4*"> <b>Готель у центрі Рима</b> 4* — +4 800 грн/особу</label>
+      <label class="hotel-vybir"><input type="radio" name="hotel" value="Готель поза центром 3*" checked> <b>Готель поза центром</b> 3* — входить у ціну</label>
+      <label class="hotel-vybir"><input type="radio" name="hotel" value="Готель у центрі Рима 4*"> <b>Готель у центрі Рима</b> 4* — +4 800 грн/особу</label>
     </p>
-    <p><label>Ім'я</label><input type="text" name="Ім'я" required></p>
-    <p><label>Телефон</label><input type="tel" name="Телефон" required placeholder="+380..."></p>
-    <p><label>E-mail</label><input type="email" name="email"></p>
-    <p><label>Кількість осіб</label><input type="number" name="Кількість осіб" value="2" min="1" max="50"></p>
-    <p><label>Бажаний місяць</label><input type="month" name="Місяць"></p>
-    <p><label>Коментар</label><textarea name="Коментар" rows="3"></textarea></p>
+    <p><label>Ім'я</label><input type="text" name="customer_name" required></p>
+    <p><label>Телефон</label><input type="tel" name="customer_phone" required placeholder="+380..."></p>
+    <p><label>E-mail</label><input type="email" name="customer_email"></p>
+    <p><label>Кількість осіб</label><input type="number" name="people_count" value="2" min="1" max="50"></p>
+    <p><label>Бажаний місяць</label><input type="month" name="travel_month"></p>
+    <p><label>Коментар</label><textarea name="comment" rows="3"></textarea></p>
     <button class="knopka" type="submit">Надіслати заявку</button>
   </form>
 
   <!-- ШВИДКИЙ ДЗВІНОК -->
   <form class="zayavka">
     <p><b>Або просто передзвоніть мені</b></p>
-    <input type="hidden" name="_subject" value="Передзвонити: Рим, Флоренція, Венеція">
-    <input type="hidden" name="Тур" value="Рим, Флоренція, Венеція">
-    <input type="text" name="_gotcha" class="hidden-pole" tabindex="-1" autocomplete="off">
-    <p><label>Ім'я</label><input type="text" name="Ім'я" required></p>
-    <p><label>Телефон</label><input type="tel" name="Телефон" required placeholder="+380..."></p>
+    <input type="hidden" name="tour_name" value="Рим, Флоренція, Венеція">
+    <p><label>Ім'я</label><input type="text" name="customer_name" required></p>
+    <p><label>Телефон</label><input type="tel" name="customer_phone" required placeholder="+380..."></p>
     <button class="knopka" type="submit">Передзвоніть мені</button>
   </form>
 
@@ -163,6 +159,13 @@
   Ціни орієнтовні; наявність місць підтверджує менеджер.<br>
   <a href="mailto:eurowaay@gmail.com">eurowaay@gmail.com</a>
 </footer>
+<script type="text/javascript">
+   (function(){
+      emailjs.init({
+        publicKey: "spTe1PsJH8C3hRu0y",
+      });
+   })();
+</script>
 <script src="script.js"></script>
 </body>
 </html>

@@ -1,8 +1,4 @@
-// ============================================================
-// ВАЖЛИВО: сюди вставте адресу форми з сайту formspree.io
-// (як її отримати — написано у файлі README.txt)
-// ============================================================
-var ADRESA_FORMI = "https://formspree.io/f/ВАШ_ID";
+
 
 
 // ---------- Фільтри на головній сторінці ----------
@@ -47,7 +43,6 @@ function filterTours() {
   }
 }
 
-
 // ---------- Гортання фото стрілками ----------
 function gortaty(knopka, napryamok) {
   var strichka = knopka.parentNode.querySelector(".strichka");
@@ -55,35 +50,36 @@ function gortaty(knopka, napryamok) {
 }
 
 
+
+
 // ---------- Відправка заявок ----------
+var SERVICE_ID = "service_f9thwpn";
+
 function vidpravyty(podiya) {
-  podiya.preventDefault();          // не перезавантажувати сторінку
+  podiya.preventDefault();
   var forma = podiya.target;
 
-  if (ADRESA_FORMI.indexOf("ВАШ_ID") != -1) {
-    alert("Форма ще не підключена. Вставте адресу Formspree у файл script.js");
-    return;
+  var templateId;
+  if (forma.querySelector('[name="customer_email"]')) {
+    templateId = "template_li4pgvj";
+  } else {
+    templateId = "template_f02e4q9";
   }
 
-  fetch(ADRESA_FORMI, {
-    method: "POST",
-    body: new FormData(forma),
-    headers: { "Accept": "application/json" }
-  }).then(function (vidpovid) {
-    if (vidpovid.ok) {
+  emailjs.sendForm(SERVICE_ID, templateId, forma)
+    .then(function () {
       forma.innerHTML = "<p class='gotovo'>Дякуємо! Менеджер зателефонує вам найближчим часом.</p>";
-    } else {
-      alert("Не вдалося відправити заявку. Зателефонуйте нам, будь ласка.");
-    }
-  }).catch(function () {
-    alert("Не вдалося відправити заявку. Перевірте інтернет і спробуйте ще раз.");
-  });
+    })
+    .catch(function (pomylka) {
+      console.log("Помилка відправки:", pomylka);
+      alert("Не вдалося відправити заявку. Спробуйте ще раз.");
+    });
 }
-
 var formy = document.getElementsByClassName("zayavka");
-for (var i = 0; i < formy.length; i++) {
-  formy[i].addEventListener("submit", vidpravyty);
-}
+  for (var i = 0; i < formy.length; i++) {
+    formy[i].addEventListener("submit", vidpravyty);
+  }
+
 
 
 // ============================================================
